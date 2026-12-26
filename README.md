@@ -6,7 +6,6 @@ This repo has 100 themes for [Omarchy](https://omarchy.org). A slot can leave it
 
 - Site: [bjarneo.github.io/various-themes](https://bjarneo.github.io/various-themes)
 - Screenshots: real captures of an Omarchy desktop with each variant applied
-- Promo video: [`site/assets/promo.mp4`](site/assets/promo.mp4), all 100 themes, 2 beats each, with a transition for each pattern
 - Backgrounds: 600 drawn images at 6K, 6144×3456, and 400 wallpapers from Wikimedia Commons
 
 ## Variants

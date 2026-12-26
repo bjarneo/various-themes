@@ -112,7 +112,6 @@ This repo has ${N} themes for [Omarchy](https://omarchy.org). A slot can leave i
 
 - Site: [${SITE.replace('https://', '')}](${SITE})
 - Screenshots: real captures of an Omarchy desktop with each variant applied
-- Promo video: [\`site/assets/promo.mp4\`](site/assets/promo.mp4), all 100 themes, 2 beats each, with a transition for each pattern
 - Backgrounds: ${NV * 3} drawn images at 6K, 6144×3456${NW ? `, and ${NW} wallpapers from Wikimedia Commons` : ''}
 
 ## Variants
