@@ -342,7 +342,7 @@ button.hex:hover { color: var(--text); background: var(--surface); box-shadow: i
     </div>
     <div class="notes">
       <p>Theme names end in <code>-night</code> or <code>-day</code>, for example <code>kyoto-moss-night</code>. Other options: <code>--all</code>, <code>--list</code>, <code>--update</code>, <code>--remove</code>, <code>--link</code> and <code>--force</code>. Run <code>install.sh --help</code> for details.</p>
-      <p>To apply a theme at once, open it and select Apply with Aether. <a href="https://github.com/omacom/aether">Aether</a> downloads <code>colors.toml</code> and a 3840x2160 copy of the background. Install as Omarchy theme adds the variant to the Omarchy theme menu.</p>
+      <p>To apply a theme at once, open it, select <b>Copy Aether command</b> and run the command in a terminal. <a href="https://github.com/omacom/aether">Aether</a> downloads <code>colors.toml</code> and a 3840x2160 copy of the background, then applies them.</p>
     </div>
   </div></section>
 </main>
@@ -381,10 +381,8 @@ button.hex:hover { color: var(--text); background: var(--surface); box-shadow: i
       </section>
       <section class="block" aria-labelledby="d-aether-title">
         <h2 id="d-aether-title">Aether</h2>
-        <div class="btns" id="aether">
-          <a class="btn primary" id="a-apply">Apply with Aether</a>
-          <a class="btn" id="a-install">Install as Omarchy theme</a>
-          <a class="btn" id="a-edit">Open in editor</a>
+        <div class="btns">
+          <button type="button" class="btn primary" id="a-copy">Copy Aether command</button>
         </div>
         <p class="hint" id="a-hint"></p>
       </section>
@@ -576,15 +574,15 @@ function step(d) {
   go(() => showDetail(next));
 }
 
-// aether:// links, built like the links in 100-themes. Aether stops a
-// download after 60 seconds, so the links use the 3840x2160 copies in
-// assets/aether. silent=true applies without the Aether window. The desktop
-// view uses the scene background, because Aether applies a still image.
+// The Aether command for the selected theme, variant and background. Aether
+// stops a download after 60 seconds, so the command uses the 3840x2160 copies
+// in assets/aether. The desktop view uses the scene background, because Aether
+// applies a still image.
 const aetherView = () => (view === 'shot' ? 'scene' : view);
-function aetherUrl(t, extra = {}) {
+const quote = s => /^[\w./:-]+$/.test(s) ? s : `'${s.replace(/'/g, `'\\''`)}'`;
+function aetherCommand(t) {
   const file = backgrounds(t).find(b => b.key === aetherView()).file;
-  const q = new URLSearchParams({ colors: `${SITE}/${t.slug}/${variant}/colors.toml`, wallpaper: `${SITE}/assets/aether/${t.slug}/${variant}/${file}.jpg`, ...extra });
-  return `aether://apply?${q}`;
+  return `aether --import-colors-toml ${quote(`${SITE}/${t.slug}/${variant}/colors.toml`)} --wallpaper ${quote(`${SITE}/assets/aether/${t.slug}/${variant}/${file}.jpg`)}`;
 }
 
 function fillDetail() {
@@ -636,11 +634,8 @@ function showView() {
     const w = b.credit, license = w.licenseUrl ? `<a href="${esc(w.licenseUrl)}">${esc(w.license)}</a>` : esc(w.license);
     $('d-caption').innerHTML = `<a href="${esc(w.source)}">${esc(w.title)}</a> by ${esc(w.artist)}, ${license}. Cropped and scaled. <a href="${full}">Full size</a>`;
   } else $('d-caption').innerHTML = `Drawn for this theme at 6144x3456. <a href="${full}">Full size</a>`;
-  $('a-apply').href = aetherUrl(t, { silent: 'true' });
-  $('a-install').href = aetherUrl(t, { silent: 'true', as_omarchy_theme: v.install });
-  $('a-edit').href = aetherUrl(t, { edit: 'true' });
   const label = views(t).find(x => x.key === aetherView()).label.toLowerCase();
-  $('a-hint').innerHTML = `Needs <a href="https://github.com/omacom/aether">Aether</a>. It uses the ${esc(label)} background. Apply and Install change your theme at once. Install stops if <code>${esc(v.install)}</code> exists. Open in editor changes nothing until you select Apply.`;
+  $('a-hint').innerHTML = `Run the command in a terminal. It needs <a href="https://github.com/omacom/aether">Aether</a> and changes your theme at once, with the ${esc(label)} background. To edit a theme that you installed with <code>install.sh</code>, open <b>Library</b> in Aether, then <b>System themes</b>, then select <b>Edit</b>.`;
   $('d-files').innerHTML = [['colors.toml', `${t.slug}/${variant}/colors.toml`], ['Folder on GitHub', `${REPO}/tree/main/${t.slug}/${variant}`], ['preview.png', `${RAW}/${t.slug}/${variant}/preview.png`]]
     .map(([n, h]) => `<a href="${h}">${esc(n)}<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px"><path d="M7 17 17 7M8 7h9v9"/></svg></a>`).join('');
 }
@@ -691,11 +686,7 @@ $('d-handle').addEventListener('keydown', e => {
 $('d-crumb').addEventListener('click', e => { e.preventDefault(); setPattern(e.currentTarget.dataset.pattern); toThemes = true; location.hash = 'themes'; });
 $('d-prev').addEventListener('click', () => step(-1));
 $('d-next').addEventListener('click', () => step(1));
-// The browser cannot tell if Aether accepted the link, so confirm the click only.
-$('aether').addEventListener('click', e => {
-  const a = e.target.closest('.btn'); if (!a) return;
-  toast(a.id === 'a-edit' ? 'Opening Aether' : 'Sent to Aether. The download takes a few seconds.', 3000);
-});
+$('a-copy').addEventListener('click', () => copy(aetherCommand(T[cur]), 'Copied the Aether command'));
 document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const el = e.target;

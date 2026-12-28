@@ -1,5 +1,5 @@
 # Publishes site/ to GitHub Pages. The workflow copies install.sh and every
-# colors.toml into the site, so the curl install and the Aether links work.
+# colors.toml into the site, so the curl install and the Aether command work.
 # The 6K backgrounds and the preview.png files stay out of the checkout,
 # because the site uses the smaller copies in site/assets/.
 name: Pages

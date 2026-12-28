@@ -92,21 +92,18 @@ The variant names are `night` and `day`. The script writes a `.various-themes` m
 
 ### Apply with Aether
 
-[Aether](https://github.com/omacom/aether) can apply a theme straight from the [site](https://bjarneo.github.io/various-themes). Select a theme, pick a variant and a background, and select 1 of these buttons:
+[Aether](https://github.com/omacom/aether) can apply a theme from its web address. On the [site](https://bjarneo.github.io/various-themes), select a theme, pick a variant and a background, then select **Copy Aether command**. Run the command in a terminal:
 
-| Button | Result |
-| --- | --- |
-| Apply with Aether | Aether loads the palette and the background, then applies them at once through its own theme. |
-| Install as Omarchy theme | Aether adds the variant to `~/.config/omarchy/themes` and activates it at once. This stops if a theme with the same name exists, for example after `install.sh`. |
-| Open in editor | Aether opens the palette in its editor. Nothing changes until you select Apply. |
-
-Aether stops a download after 60 seconds. On a slow connection, a 6K background can take longer, so the links download a 3840×2160 copy from `site/assets/aether/`. GitHub does not render `aether://` links, so use the site or build a link yourself:
-
-```text
-aether://apply?colors=https://bjarneo.github.io/various-themes/kyoto-moss/night/colors.toml&wallpaper=https://bjarneo.github.io/various-themes/assets/aether/kyoto-moss/night/1-moss-garden.jpg&silent=true
+```bash
+aether --import-colors-toml https://bjarneo.github.io/various-themes/kyoto-moss/night/colors.toml \
+    --wallpaper https://bjarneo.github.io/various-themes/assets/aether/kyoto-moss/night/1-moss-garden.jpg
 ```
 
-Add `&as_omarchy_theme=kyoto-moss-night` to install the variant. Use `&edit=true` instead of `&silent=true` to open the editor.
+The command changes your theme at once, through the theme of Aether. A `day` variant has `mode = "light"` in `colors.toml`, so Aether switches to light mode.
+
+Aether stops a download after 60 seconds. On a slow connection, a 6K background can take longer, so the command downloads a 3840×2160 copy from `site/assets/aether/`.
+
+To edit a theme that you installed with `install.sh`, open **Library** in Aether, then **System themes**, then select **Edit**.
 
 ### Name conflicts
 
